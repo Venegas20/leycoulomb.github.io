@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ley de Coulomb</title>
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+  <div class="calculator">
+    <div class="header">
+      <h1>Calculadora de la Ley de Coulomb</h1>
+      <i class='bx'><a href="login.html">X</a></i>
+
+    </div>
+
+    <div class="formula">
+      F = k · |q₁ · q₂| / r²
+    </div>
+
+    <div class="inputs">
+      <div class="input-group">
+        <label for="q1">Carga 1 (q₁)</label>
+        <div class="input-row">
+          <input type="text" id="q1" placeholder="Valor de la carga" readonly>
+          <select id="q1-unit">
+            <option value="C">C</option>
+            <option value="mC">mC</option>
+            <option value="μC" selected>μC</option>
+            <option value="nC">nC</option>
+          </select>
+        </div>
+      </div>
+
+      <!--    En resumen:
+              HC (Hectoculombio): Es el más grande de la lista. "Hecto" significa 100.
+              C (Culombio): La unidad estándar en el Sistema Internacional.
+              mC (Miliculombio): "Mili" significa una milésima parte.
+              μC (Microculombio): "Micro" significa una millonésima parte.
+              nC (Nanoculombio): "Nano" significa una milmillonésima parte. 
+              C (coulomb) → unidad base.
+      C (coulomb) → unidad base.
+      mC (milicoulomb)
+      μC (microcoulomb)
+      nC (nanocoulomb)
+    
+              
+              -->
+      <div class="input-group">
+        <label for="q2">Carga 2 (q₂)</label>
+        <div class="input-row">
+          <input type="text" id="q2" placeholder="Valor de la carga" readonly>
+          <select id="q2-unit">
+            <option value="C">C</option>
+            <option value="mC">mC</option>
+            <option value="μC" selected>μC</option>
+            <option value="nC">nC</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="distance">Distancia (r)</label>
+        <div class="input-row">
+          <input type="text" id="distance" placeholder="Distancia entre cargas" readonly>
+          <select id="distance-unit">
+            <option value="m" selected>m</option>
+            <option value="cm">cm</option>
+            <option value="mm">mm</option>
+          </select>
+        </div>
+      </div>
+
+
+      <div class="numeric-keypad">
+        <button class="keypad-btn" data-value="7">7</button>
+        <button class="keypad-btn" data-value="8">8</button>
+        <button class="keypad-btn" data-value="9">9</button>
+        <button class="keypad-btn special" data-action="backspace">⌫</button>
+        <button class="keypad-btn" data-value="4">4</button>
+        <button class="keypad-btn" data-value="5">5</button>
+        <button class="keypad-btn" data-value="6">6</button>
+        <button class="keypad-btn special" data-action="toggle-sign">±</button>
+        <button class="keypad-btn" data-value="1">1</button>
+        <button class="keypad-btn" data-value="2">2</button>
+        <button class="keypad-btn" data-value="3">3</button>
+        <button class="keypad-btn special" data-action="next">Sig.</button>
+        <button class="keypad-btn" data-value="0">0</button>
+        <button class="keypad-btn" data-value=".">.</button>
+        <button class="keypad-btn clear" data-action="clear">C</button>
+      </div>
+
+      <div class="btn-display">
+        <button class="calculate-btn" id="calculate">Calcular Fuerza</button>
+        <button class="clear-btn" id="clear">Limpiar Todo</button>
+      </div>
+    </div>
+
+    <div class="result" id="result">
+      <h3>Fuerza Electrostática</h3>
+      <div class="force-value" id="force-value">0 N</div>
+      <div class="force-direction" id="force-direction"></div>
+    </div>
+  </div>
+  <script src="JS/Script.js"></script>
+</body>
+
+</html>

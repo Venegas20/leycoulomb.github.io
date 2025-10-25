@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de la Ley de Coulomb</title>
+  <style>
+    :root {
+      --primary: #4cc9f0;
+      --primary-dark: #3a86ff;
+      --secondary: #ff006e;
+      --light: #989898;
+      --dark: #f8f9fa;
+      --gray: #adb5bd;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: var(--dark);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(30, 30, 47, 0.8);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      margin-bottom: 30px;
+      border-bottom: 2.5px solid var(--primary);
+    }
+
+    .university-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      /*background: linear-gradient(45deg, var(--primary), var(--primary-dark));*/
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 14px;
+      text-align: center;
+      padding: 5px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo img {
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      text-transform: uppercase;
+    }
+
+    h2 {
+      color: var(--dark);
+     
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    h3 {
+      color: var(--primary);
+      margin: 10px 0 10px;
+      text-align: center;
+      font-size: 1.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .subject {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .subject h2 {
+      font-size: 2rem;
+      margin-bottom: 5px;
+    }
+
+    .subject p {
+      color: var(--gray);
+      font-size: 1.2rem;
+    }
+
+    .team {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .member {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 20px 10px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .member::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+
+    .member:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .member img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 3px solid var(--primary);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .member span {
+      display: block;
+      font-weight: bold;
+      margin-top: 5px;
+      color: var(--dark);
+    }
+
+    .member .name {
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+
+    .member .role {
+      color: var(--secondary);
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 5px 10px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      font-weight: bolder;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    /* Animacion de botton */
+    .button{
+      display: flex;
+      margin: 20px;
+      justify-content: center;
+     
+    }
+    .animated-button {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 40px;
+      border: 4px solid;
+      border-color: transparent;
+      font-size: 12px;
+      border-radius: 100px;
+      font-weight: bold;
+      color: #1f387e;
+      box-shadow: 0 0 0 2px #ffffff;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .animated-button svg {
+      position: absolute;
+      width: 24px;
+      fill: #1f387e;
+      z-index: 9;
+      transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .animated-button .arr-1 {
+      right: 16px;
+    }
+
+    .animated-button .arr-2 {
+      left: -25%;
+    }
+
+    .animated-button .circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 20px;
+      height: 20px;
+      background-color: #c5e5e4;
+      border-radius: 50%;
+      opacity: 0;
+      transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .animated-button .text {
+      position: relative;
+      z-index: 1;
+      transform: translateX(-12px);
+      transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .animated-button:hover {
+      box-shadow: 0 0 0 12px transparent;
+      color: #212121;
+      border-radius: 12px;
+    }
+
+    .animated-button:hover .arr-1 {
+      right: -25%;
+    }
+
+    .animated-button:hover .arr-2 {
+      left: 16px;
+    }
+
+    .animated-button:hover .text {
+      transform: translateX(12px);
+    }
+
+    .animated-button:hover svg {
+      fill: #1f387e;
+    }
+
+    .animated-button:active {
+      scale: 0.95;
+      box-shadow: 0 0 0 4px greenyellow;
+    }
+
+    .animated-button:hover .circle {
+      width: 220px;
+      height: 220px;
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .university-info {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .subject h2 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="university-info">
+        <div class="logo"><img src="Img/Autonoma.png" alt=""></div>
+        <h1>Universidad Autónoma del Perú</h1>
+      </div>
+      <h2>FÍSICA II</h2>
+    </header>
+
+    <main>
+      <div class="subject">
+        <h2>Calculadora Ley de Coulomb</h2>
+       
+      </div>
+
+      <h3>Los Cuatro Físicos Locos</h3>
+      <div class="team">
+        <div class="member">
+          <img src="Img/sebas.jpg" alt="Avatar">
+          <span class="name">SEBASTIAN JURUPE VILCHEZ</span>
+          <span class="role">Estudiante</span>
+        </div>
+        <div class="member">
+          <img src="Img/Emerson.jpg" alt="Avatar">
+          <span class="name">EMERSON VENEGAS QUISPE</span>
+          <span class="role">Estudiante</span>
+        </div>
+        <div class="member">
+          <img src="Img/Isel.png" alt="Avatar">
+          <span class="name">ISEL ARIS CERVANTES MORALES</span>
+          <span class="role">Estudiante</span>
+        </div>
+        <div class="member">
+          <img src="Img/Daniel.png" alt="Avatar">
+          <span class="name">DANIEL MAYURI CCAHUAY</span>
+          <span class="role">Estudiante</span>
+        </div>
+
+        
+      </div>
+<div class="button">
+   
+        <button class="animated-button">
+          <svg xmlns="http://www.w3.org/2000/svg" class="arr-2" viewBox="0 0 24 24">
+            <path
+              d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z">
+            </path>
+          </svg>
+          <span class="text"><a href="index.html">IR A CALCULADORA</a></span>
+          <span class="circle"></span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="arr-1" viewBox="0 0 24 24">
+            <path
+              d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z">
+            </path>
+          </svg>
+        </button>
+
+      </div>
+      
+    </main>
+
+    <footer>
+      <p>© 2025 Universidad Autónoma del Perú - Física II - Proyecto De Calculadora Ley de Coulomb</p>
+    </footer>
+  </div>
+
+  <script>
+    // Efecto de aparición suave para las tarjetas
+    document.addEventListener('DOMContentLoaded', function () {
+      const members = document.querySelectorAll('.member');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.1 });
+
+      members.forEach(member => {
+        member.style.opacity = 0;
+        member.style.transform = 'translateY(20px)';
+        member.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(member);
+      });
+    });
+  </script>
+</body>
+
+</html>
